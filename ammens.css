@@ -1,0 +1,179 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #FFDAB9; /* Peach background color */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 50px;
+    color: #8B0000; /* Dark red color for the heading */
+    margin: 0;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    width: 90%;
+}
+
+.hexagon-box {
+    width: 200px;
+    height: 115px;
+    background-color: #FF6347; /* Vibrant color */
+    position: relative;
+    margin: 57.74px 0;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.hexagon-box:before,
+.hexagon-box:after {
+    content: "";
+    position: absolute;
+    width: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+}
+
+.hexagon-box:before {
+    bottom: 100%;
+    border-bottom: 57.74px solid #FF6347; /* Same color as the box */
+}
+
+.hexagon-box:after {
+    top: 100%;
+    width: 0;
+    border-top: 57.74px solid #FF6347;
+}
+
+.hexagon-content {
+    text-align: center;
+    color: white;
+    padding: 10px;
+    box-sizing: border-box;
+    height: 100%;
+}
+
+.hexagon-content h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.hexagon-content p {
+    font-size: 15px;
+    margin-top: 10px;
+}
+.hexagon-link {
+    text-decoration: none; /* Removes the underline */
+    color: inherit; /* Keeps the text color the same as the surrounding content */
+    display: block; /* Makes the anchor tag a block element */
+}
+.hexagon-box:nth-child(2) {
+    background-color: #FFD700;
+}
+
+.hexagon-box:nth-child(2):before,
+.hexagon-box:nth-child(2):after {
+    border-bottom-color: #FFD700;
+    border-top-color: #FFD700;
+}
+
+.hexagon-box:nth-child(3) {
+    background-color: #20B2AA;
+}
+
+.hexagon-box:nth-child(3):before,
+.hexagon-box:nth-child(3):after {
+    border-bottom-color: #20B2AA;
+    border-top-color: #20B2AA;
+}
+
+.hexagon-box:nth-child(4) {
+    background-color: #9370DB;
+}
+
+.hexagon-box:nth-child(4):before,
+.hexagon-box:nth-child(4):after {
+    border-bottom-color: #9370DB;
+    border-top-color: #9370DB;
+}
+
+.hexagon-box:nth-child(5) {
+    background-color: #FF69B4;
+}
+
+.hexagon-box:nth-child(5):before,
+.hexagon-box:nth-child(5):after {
+    border-bottom-color: #FF69B4;
+    border-top-color: #FF69B4;
+}
+
+.hexagon-box:nth-child(6) {
+    background-color: #40E0D0;
+}
+
+.hexagon-box:nth-child(6):before,
+.hexagon-box:nth-child(6):after {
+    border-bottom-color: #40E0D0;
+    border-top-color: #40E0D0;
+}
+
+.hexagon-box:nth-child(7) {
+    background-color: #FFA07A;
+}
+
+.hexagon-box:nth-child(7):before,
+.hexagon-box:nth-child(7):after {
+    border-bottom-color: #FFA07A;
+    border-top-color: #FFA07A;
+}
+
+.hexagon-box:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .hexagon-box {
+        width: 150px;
+        height: 86px;
+        margin: 43.31px 0;
+    }
+
+    .hexagon-box:before,
+    .hexagon-box:after {
+        border-left: 75px solid transparent;
+        border-right: 75px solid transparent;
+    }
+
+    .hexagon-box:before {
+        border-bottom-width: 43.31px;
+    }
+
+    .hexagon-box:after {
+        border-top-width: 43.31px;
+    }
+
+    .hexagon-content h3 {
+        font-size: 20px;
+    }
+
+    .hexagon-content p {
+        font-size: 20px;
+    }
+}

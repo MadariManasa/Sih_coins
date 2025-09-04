@@ -1,0 +1,217 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constitutional Remedies in Indian Constitution</title>
+    <style>
+      body {
+    font-family: Arial, sans-serif;
+    background-color: #e0f7fa; /* Light green background */
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Use min-height instead of height */
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+h1 {
+    color: orange;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2em; /* Use relative font size */
+}
+
+.content-box {
+    background-color: #2196F3; /* Blue background */
+    color: white;
+    border-radius: 15px;
+    padding: 20px;
+    width: 100%; /* Full width */
+    max-width: 800px; /* Limit maximum width */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.content-box h2 {
+    margin-top: 0;
+}
+
+.content-box p {
+    font-size: 1em; /* Relative font size */
+    line-height: 1.6;
+}
+
+.questions {
+    width: 100%; /* Full width */
+    max-width: 800px; /* Limit maximum width */
+    margin-top: 20px;
+}
+
+.question {
+    margin-bottom: 15px;
+}
+
+.question label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.question input[type="radio"] {
+    margin-right: 10px;
+}
+
+.result {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Add media queries for smaller screens */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .content-box {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.5em; /* Adjust heading size */
+    }
+
+    .content-box p {
+        font-size: 0.9em; /* Adjust paragraph size */
+    }
+
+
+        .content-box {
+            background-color: #2196F3; /* Blue background */
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            width: 80%;
+            max-width: 800px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .content-box h2 {
+            margin-top: 0;
+        }
+        .content-box p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .questions {
+            width: 100%;
+            margin-top: 20px;
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        .question label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .question input[type="radio"] {
+            margin-right: 10px;
+        }
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .result.correct {
+            color: green;
+        }
+        .result.incorrect {
+            color: red;
+        }
+    </style>
+</head>
+   <body>
+
+    <h1>Constitutional Remedies in Indian Constitution</h1>
+
+    <div class="content-box">
+        <h2>Main Points</h2>
+        <p><strong>1) Writ Jurisdiction:</strong><br>
+        <strong>Article 32:</strong> Supreme Court can issue writs for the enforcement of fundamental rights.<br>
+        <strong>Article 226:</strong> High Courts can issue writs for the enforcement of fundamental rights and other purposes.</p>
+        
+        <p><strong>2) Public Interest Litigation (PIL):</strong> Legal actions for protecting public rights and interests.</p>
+        
+        <p><strong>3) Judicial Review:</strong> Power of courts to review and invalidate unconstitutional laws and executive actions.</p>
+        
+        <p><strong>4) Fundamental Rights:</strong><br>
+        <strong>Articles 12 to 35:</strong> Enumerate and protect fundamental rights.</p>
+        
+        <p><strong>5) Directive Principles:</strong> Guide the State in formulating policies (not directly enforceable).</p>
+        
+        <p><strong>6) Ombudsman (Lokpal and Lokayuktas):</strong> Institutions to address grievances related to corruption and maladministration.</p>
+    </div>
+
+    <div class="questions">
+        <div class="question">
+            <label>1. Which Article of the Indian Constitution empowers the Supreme Court to issue writs for the enforcement of fundamental rights?</label>
+            <input type="radio" name="q1" value="A"> A) Article 226<br>
+            <input type="radio" name="q1" value="B"> B) Article 32<br>
+            <input type="radio" name="q1" value="C"> C) Article 21<br>
+            <input type="radio" name="q1" value="D"> D) Article 12<br>
+            <button onclick="checkAnswer('q1', 'B')">Check Answer</button>
+            <div id="result1" class="result"></div>
+        </div>
+
+        <div class="question">
+            <label>2. What type of writ can the Supreme Court issue to produce a person who has been unlawfully detained before the court?</label>
+            <input type="radio" name="q2" value="A"> A) Mandamus<br>
+            <input type="radio" name="q2" value="B"> B) Habeas Corpus<br>
+            <input type="radio" name="q2" value="C"> C) Certiorari<br>
+            <input type="radio" name="q2" value="D"> D) Prohibition<br>
+            <button onclick="checkAnswer('q2', 'B')">Check Answer</button>
+            <div id="result2" class="result"></div>
+        </div>
+
+        <div class="question">
+            <label>3. Which Article allows the High Courts to issue writs for the enforcement of fundamental rights as well as for other purposes?</label>
+            <input type="radio" name="q3" value="A"> A) Article 32<br>
+            <input type="radio" name="q3" value="B"> B) Article 226<br>
+            <input type="radio" name="q3" value="C"> C) Article 21<br>
+            <input type="radio" name="q3" value="D"> D) Article 15<br>
+            <button onclick="checkAnswer('q3', 'B')">Check Answer</button>
+            <div id="result3" class="result"></div>
+        </div>
+
+        <div class="question">
+            <label>4. Public Interest Litigation (PIL) primarily aims to:</label>
+            <input type="radio" name="q4" value="A"> A) Protect individual rights only<br>
+            <input type="radio" name="q4" value="B"> B) Enforce contractual obligations<br>
+            <input type="radio" name="q4" value="C"> C) Protect and enforce public rights and interests<br>
+            <input type="radio" name="q4" value="D"> D) Regulate administrative procedures<br>
+            <button onclick="checkAnswer('q4', 'C')">Check Answer</button>
+            <div id="result4" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswer(questionName, correctAnswer) {
+            const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+            const resultElement = document.getElementById(`result${questionName.charAt(1)}`);
+            
+            if (selectedOption) {
+                if (selectedOption.value === correctAnswer) {
+                    resultElement.textContent = "Correct!";
+                    resultElement.className = "result correct";
+                } else {
+                    resultElement.textContent = `Wrong! Correct answer is: ${correctAnswer}`;
+                    resultElement.className = "result incorrect";
+                }
+            } else {
+                resultElement.textContent = "Please select an answer.";
+                resultElement.className = "result incorrect";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+
+h1 {
+    color: orange;
+    font-weight: bold;
+    text-align: center;
+}
+.container {
+    text-align: center;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+}
+img {
+    border: 3px solid black;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto;
+}
+.description {
+    margin: 20px auto;
+    padding: 15px;
+    border: 2px solid #ccc;
+    background-color: #bbdefb; /* Light blue color for the description box */
+    border-radius: 8px;
+    text-align: left; /* Align the text to the left for better readability */
+}
+ul {
+    list-style-position: inside; /* Keeps bullet points aligned inside the box */
+}
+.quiz {
+    text-align: left;
+    margin-top: 30px;
+}
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+button {
+    padding: 10px 20px;
+    background-color: orange;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: darkorange;
+}

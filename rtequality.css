@@ -1,0 +1,126 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F5DEB3; /* Light wheat background */
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #B19CD9; /* Light purple */
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin: 0;
+}
+
+main {
+    padding: 20px;
+}
+
+.video-section, .info-section, .quiz-section {
+    margin-bottom: 30px;
+}
+
+textarea {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.info-box {
+    background-color: #f0e4d7; /* Light beige background for the box */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    font-size: 1.5em;
+}
+
+ul li {
+    margin: 10px 0;
+}
+
+.quiz-section {
+    margin: 20px auto;
+    background-color: #a0d2eb;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    max-width: 800px;
+}
+
+.quiz-item {
+    margin-bottom: 20px;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+#feeling-note {
+    font-weight: bold;
+    margin-top: 20px;
+    color: #5cb85c;
+}
+
+#result {
+    font-weight: bold;
+    margin-top: 20px;
+    font-size: 1.2em;
+}
+
+.correct {
+    color: #5cb85c; /* Green for correct answers */
+}
+
+.incorrect {
+    color: #d9534f; /* Red for incorrect answers */
+}
+
+/* Popup Styles */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    border: 2px solid #333;
+    padding: 20px;
+    z-index: 1000;
+    display: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.popup.correct-popup {
+    background-color: #d4edda; /* Light green for correct answers */
+}
+
+.popup.incorrect-popup {
+    background-color: #f8d7da; /* Light red for incorrect answers */
+}
+
+.popup.show {
+    display: block;
+}

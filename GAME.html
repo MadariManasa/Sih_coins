@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Search Puzzle</title>
+    <style>
+      body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(to right, 
+        #ffadad, /* Pastel Red */
+        #ffd6a5, /* Pastel Orange */
+        #fdffb6, /* Pastel Yellow */
+        #caffbf, /* Pastel Green */
+        #9bfbc0, /* Pastel Cyan */
+        #a0c4ff, /* Pastel Blue */
+        #b9a2db  /* Pastel Purple */
+    );
+    margin: 0;
+    overflow: hidden; /* Ensure no scroll bars appear */
+}
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    width: 90%; /* Adjusted width */
+    max-width: 1100px; /* Adjusted maximum width */
+    box-sizing: border-box;
+    margin-top: 20px;
+}
+.word-search {
+    flex: 2; /* Allow it to grow */
+    margin-right: 20px; /* Space between matrix and word list */
+}
+.word-list {
+    flex: 1; /* Allow it to grow */
+    color: #333;
+}
+table {
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 20px; /* Increased font size */
+    font-family: monospace;
+    border: 2px solid #0044cc;
+    border-radius: 10px;
+    overflow: hidden;
+}
+td {
+    width: 30px; /* Adjusted cell size to fit more letters */
+    height: 30px; /* Adjusted cell size */
+    text-align: center;
+    border: 1px solid #0044cc;
+    cursor: pointer;
+    font-size: 22px; /* Increased font size of letters */
+}
+td.selected {
+    background-color: #0044cc;
+    color: #ffffff;
+    font-weight: bold;
+}
+td.highlight {
+    color: #ffffff;
+    font-weight: bold;
+}
+h1 {
+    margin-bottom: 20px;
+    color: #0044cc;
+}
+ul {
+    text-align: left;
+    margin-top: 20px;
+    font-size: 18px; /* Increased font size */
+}
+li {
+    margin: 5px 0; /* Adjusted margin */
+}
+p {
+    color: #0044cc;
+    font-size: 16px; /* Adjusted font size */
+    margin-top: 10px;
+}
+.scoreboard {
+    margin-top: 20px;
+    font-size: 18px; /* Adjusted font size */
+    color: #0044cc;
+}
+.word-list li.highlighted {
+    background-color: #d4edda; /* Light green */
+    font-weight: bold;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="word-search">
+            <h1>Word Search Puzzle</h1>
+            <table id="wordSearch">
+                <tbody>
+                    <tr><td>C</td><td>O</td><td>N</td><td>S</td><td>T</td><td>I</td><td>T</td><td>U</td><td>T</td><td>I</td><td>O</td><td>N</td></tr>
+                    <tr><td>N</td><td>A</td><td>T</td><td>I</td><td>O</td><td>N</td><td>A</td><td>L</td><td>F</td><td>L</td><td>A</td><td>G</td></tr>
+                    <tr><td>I</td><td>S</td><td>T</td><td>H</td><td>E</td><td>R</td><td>A</td><td>H</td><td>I</td><td>S</td><td>A</td><td>C</td></tr>
+                    <tr><td>S</td><td>O</td><td>V</td><td>E</td><td>R</td><td>E</td><td>I</td><td>G</td><td>N</td><td>I</td><td>T</td><td>Y</td></tr>
+                    <tr><td>U</td><td>N</td><td>I</td><td>T</td><td>Y</td><td>H</td><td>O</td><td>O</td><td>I</td><td>A</td><td>S</td><td>H</td></tr>
+                    <tr><td>S</td><td>E</td><td>R</td><td>V</td><td>I</td><td>C</td><td>E</td><td>E</td><td>H</td><td>O</td><td>P</td><td>O</td></tr>
+                    <tr><td>A</td><td>B</td><td>R</td><td>O</td><td>T</td><td>H</td><td>E</td><td>R</td><td>H</td><td>O</td><td>O</td><td>D</td></tr>
+                    <tr><td>C</td><td>U</td><td>L</td><td>T</td><td>U</td><td>R</td><td>E</td><td>A</td><td>N</td><td>T</td><td>I</td><td>C</td></tr>
+                    <tr><td>E</td><td>N</td><td>V</td><td>I</td><td>R</td><td>O</td><td>N</td><td>M</td><td>E</td><td>N</td><td>T</td><td>F</td></tr>
+                    <tr><td>T</td><td>E</td><td>M</td><td>P</td><td>E</td><td>R</td><td>H</td><td>I</td><td>A</td><td>S</td><td>E</td><td>G</td></tr>
+                    <tr><td>H</td><td>U</td><td>M</td><td>A</td><td>N</td><td>I</td><td>S</td><td>M</td><td>I</td><td>C</td><td>S</td><td>T</td></tr>
+                    <tr><td>S</td><td>A</td><td>F</td><td>E</td><td>G</td><td>U</td><td>A</td><td>R</td><td>D</td><td>R</td><td>O</td><td>T</td></tr>
+                    <tr><td>P</td><td>R</td><td>O</td><td>P</td><td>E</td><td>R</td><td>T</td><td>Y</td><td>M</td><td>I</td><td>C</td><td>L</td></tr>
+                    <tr><td>V</td><td>I</td><td>O</td><td>L</td><td>E</td><td>N</td><td>C</td><td>E</td><td>S</td><td>C</td><td>A</td><td>H</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="word-list">
+            <p>Find the following words:</p>
+            <ul id="wordList">
+                <!-- Word list will be dynamically updated -->
+            </ul>
+            <div class="scoreboard">
+                Score: <span id="score">0</span>
+            </div>
+        </div>
+    </div>
+    <script>
+        const words = [
+            "CONSTITUTION",
+            "NATIONAL FLAG",
+            "INTEGRITY",
+            "SOVEREIGNITY",
+            "UNITY",
+            "SERVICE",
+            "HARMONY",
+            "BROTHERHOOD",
+            "CULTURE",
+            "ENVIRONMENT",
+            "SCIENTIFIC",
+            "TEMPER",
+            "HUMANISM",
+            "SAFEGUARD",
+            "PROPERTY",
+            "VIOLENCE"
+        ];
+
+        const colors = [
+            '#FF5733', '#33FF57', '#3357FF', '#F333FF', '#FFB533',
+            '#33FFF6', '#F6FF33', '#FF3333', '#33FF33', '#3333FF',
+            '#FF6633', '#33FF99', '#FF33FF', '#66FF33', '#3366FF',
+            '#FF3366'
+        ];
+
+        const puzzleTable = document.getElementById('wordSearch');
+        const wordList = document.getElementById('wordList');
+        const scoreElem = document.getElementById('score');
+        let selectedCells = [];
+        let score = 0;
+        let isMouseDown = false;
+        let highlightedWords = {}; // To keep track of highlighted words
+
+        // Display word list
+        words.forEach(word => {
+            const li = document.createElement('li');
+            li.textContent = word;
+            wordList.appendChild(li);
+        });
+
+        function getSelectedWord() {
+            return selectedCells.map(cell => cell.textContent).join('');
+        }
+
+        function checkSelectedWord(word) {
+            const normalizedWord = word.replace(/\s+/g, '').toUpperCase();
+            return words.some(w => w.replace(/\s+/g, '').toUpperCase() === normalizedWord);
+        }
+
+        function isAdjacent(cell1, cell2) {
+            const row1 = cell1.parentElement.rowIndex;
+            const col1 = cell1.cellIndex;
+            const row2 = cell2.parentElement.rowIndex;
+            const col2 = cell2.cellIndex;
+            const rowDiff = Math.abs(row1 - row2);
+            const colDiff = Math.abs(col1 - col2);
+            return (rowDiff === 1 && colDiff <= 1) || (colDiff === 1 && rowDiff <= 1);
+        }
+
+        function highlightWord(word) {
+            const color = highlightedWords[word];
+            selectedCells.forEach(cell => {
+                cell.classList.add('highlight');
+                cell.style.backgroundColor = color;
+            });
+        }
+
+        function highlightWordInList(word) {
+            const items = wordList.querySelectorAll('li');
+            items.forEach(item => {
+                if (item.textContent.replace(/\s+/g, '').toUpperCase() === word.replace(/\s+/g, '').toUpperCase()) {
+                    item.classList.add('highlighted');
+                }
+            });
+        }
+
+        function resetSelection() {
+            selectedCells.forEach(cell => cell.classList.remove('selected'));
+            selectedCells = [];
+        }
+
+        function checkSelectedCells() {
+            const selectedWord = getSelectedWord();
+            if (selectedWord.length > 1) {
+                if (checkSelectedWord(selectedWord)) {
+                    if (!highlightedWords[selectedWord]) {
+                        const color = colors.pop(); // Get a color from the list
+                        highlightedWords[selectedWord] = color; // Assign the color to the word
+                    }
+                    score += 4; // Correct answer score
+                    highlightWord(selectedWord);
+                    highlightWordInList(selectedWord); // Highlight word in list
+                } else {
+                    score -= 0; // No penalty for incorrect answers
+                }
+                scoreElem.textContent = score;
+                resetSelection();
+            }
+        }
+
+        function isValidSelection() {
+            for (let i = 1; i < selectedCells.length; i++) {
+                if (!isAdjacent(selectedCells[i - 1], selectedCells[i])) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        puzzleTable.addEventListener('mousedown', event => {
+            isMouseDown = true;
+            const cell = event.target;
+            if (cell.tagName === 'TD') {
+                cell.classList.add('selected');
+                selectedCells.push(cell);
+            }
+        });
+
+        puzzleTable.addEventListener('mouseover', event => {
+            if (isMouseDown) {
+                const cell = event.target;
+                if (cell.tagName === 'TD' && !selectedCells.includes(cell) && isValidSelection()) {
+                    cell.classList.add('selected');
+                    selectedCells.push(cell);
+                }
+            }
+        });
+
+        puzzleTable.addEventListener('mouseup', () => {
+            isMouseDown = false;
+            checkSelectedCells();
+        });
+
+        // Prevent text selection while dragging
+        document.body.onmousedown = () => false;
+    </script>
+</body>
+</html>

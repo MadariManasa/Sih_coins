@@ -1,0 +1,61 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.background-image {
+    background-image: url('https://i.ibb.co/xG8Y36n/pexels-jetkerim-13943611.jpg'); /* Updated image URL */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Aligns the content to the right */
+}
+
+.login-container {
+    background: rgba(0, 0, 0, 0.6); /* Semi-transparent background for better text visibility */
+    padding: 20px;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    max-width: 300px;
+    width: 100%;
+    margin-right: 20px; /* Adds space from the right edge */
+}
+
+.login-container h1 {
+    margin: 0 0 20px;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-container label {
+    margin-bottom: 5px;
+}
+
+.login-container input {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 4px;
+}
+
+.login-container button {
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #4CAF50;
+    color: white;
+    cursor: pointer;
+}
+
+.login-container button:hover {
+    background-color: #45a049;
+}

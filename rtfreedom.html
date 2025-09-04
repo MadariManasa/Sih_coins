@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Right to Freedom and Guess the Word Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            background-color: #fffacd; /* Light yellow background for the main content */
+            padding: 20px;
+        }
+
+        .title, .quiz-title {
+            color: orange;
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        .shapes-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .shape {
+            width: 45%;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: left;
+            font-size: 18px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            flex-grow: 1;
+        }
+
+        /* Individual shape background colors */
+        .shape1 {
+            background-color: lightblue;
+        }
+
+        .shape2 {
+            background-color: lightcoral; /* Light orange */
+        }
+
+        .shape3 {
+            background-color: lightgreen;
+        }
+
+        .shape4 {
+            background-color: white;
+            border: 2px solid black;
+        }
+
+        ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+
+        .quiz-section {
+            margin-top: 30px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .feedback {
+            font-weight: bold;
+            color: green; /* Default color for correct answer */
+        }
+
+        /* Media query to adjust layout for smaller screens */
+        @media (max-width: 768px) {
+            .shape {
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+
+        /* Styles for the Guess the Word Game */
+        .game-container {
+            margin-top: 50px;
+            background-color: #e0f7fa; /* Light green background */
+            padding: 20px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: orange;
+            margin-bottom: 20px;
+        }
+
+        .word-container {
+            background-color: #2196F3; /* Blue background */
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .word {
+            font-size: 24px;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            font-size: 18px;
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            background-color: #4CAF50; /* Green background */
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .result.correct {
+            color: green;
+        }
+
+        .result.incorrect {
+            color: red;
+        }
+
+        .hint {
+            font-style: italic;
+            color: #ffeb3b; /* Light yellow color for hints */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="title">Right to Freedom</h1>
+        <div class="shapes-container">
+            <div class="shape shape1">
+                <b>1. Article 19 – Protection of certain rights regarding freedom of speech, etc.</b>
+                <p>This article guarantees six fundamental freedoms to Indian citizens:</p>
+                <ul>
+                    <li>Freedom of speech and expression</li>
+                    <li>Freedom to assemble peacefully without arms</li>
+                    <li>Freedom to form associations or unions</li>
+                    <li>Freedom to move freely throughout the territory of India</li>
+                    <li>Freedom to reside and settle in any part of the country</li>
+                    <li>Freedom to practice any profession, or to carry on any occupation, trade, or business</li>
+                </ul>
+            </div>
+            <div class="shape shape2">
+                <b>2. Article 20 – Protection in respect of conviction for offenses</b>
+                <p>This article provides protection to individuals in case of criminal offenses:</p>
+                <ul>
+                    <li>No ex post facto law – A person cannot be convicted for an act that was not a crime when it was committed.</li>
+                    <li>Double jeopardy – No person shall be prosecuted and punished for the same offense more than once.</li>
+                    <li>Protection against self-incrimination – No one can be compelled to be a witness against themselves.</li>
+                </ul>
+            </div>
+            <div class="shape shape3">
+                <b>3. Article 21 – Protection of life and personal liberty</b>
+                <p>This article states that no person shall be deprived of his life or personal liberty except according to the procedure established by law.</p>
+                <p>Over time, the Supreme Court of India has expanded the scope of Article 21 to include rights such as the right to privacy, right to live with dignity, right to education.</p>
+            </div>
+            <div class="shape shape4">
+                <b>4. Article 22 – Protection against arrest and detention</b>
+                <p>This article provides protection against arbitrary arrest and detention:</p>
+                <ul>
+                    <li>Right to be informed of the reasons for arrest.</li>
+                    <li>Right to legal representation.</li>
+                    <li>A person must be produced before a magistrate within 24 hours of arrest.</li>
+                    <li>Protection against detention for more than the prescribed period without proper legal procedures.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="quiz-title">Quiz: Test Your Knowledge</h2>
+        <div class="quiz-section">
+            <div class="question" id="q1">
+                <p>1. Which of the following articles in the Indian Constitution deals with the "Right to Freedom"?</p>
+                <label><input type="radio" name="q1" value="a"> a) Article 14 to Article 18</label><br>
+                <label><input type="radio" name="q1" value="b"> b) Article 19 to Article 22</label><br>
+                <label><input type="radio" name="q1" value="c"> c) Article 23 to Article 24</label><br>
+                <label><input type="radio" name="q1" value="d"> d) Article 25 to Article 28</label><br>
+                <button onclick="checkAnswer('q1', 'b')">Submit</button>
+                <p class="feedback" id="feedback-q1"></p>
+            </div>
+
+            <div class="question" id="q2">
+                <p>2. Which of the following is NOT a fundamental freedom guaranteed under Article 19 of the Indian Constitution?</p>
+                <label><input type="radio" name="q2" value="a"> a) Freedom of speech and expression</label><br>
+                <label><input type="radio" name="q2" value="b"> b) Freedom to assemble peacefully without arms</label><br>
+                <label><input type="radio" name="q2" value="c"> c) Freedom to strike</label><br>
+                <label><input type="radio" name="q2" value="d"> d) Freedom to form associations or unions</label><br>
+                <button onclick="checkAnswer('q2', 'c')">Submit</button>
+                <p class="feedback" id="feedback-q2"></p>
+            </div>
+
+            <div class="question" id="q3">
+                <p>3. The "Right to Freedom" in the Indian Constitution is available to:</p>
+                <label><input type="radio" name="q3" value="a"> a) Citizens of India only</label><br>
+                <label><input type="radio" name="q3" value="b"> b) Both citizens and non-citizens</label><br>
+                <label><input type="radio" name="q3" value="c"> c) Persons above 18 years of age</label><br>
+                <label><input type="radio" name="q3" value="d"> d) Citizens only during times of peace</label><br>
+                <button onclick="checkAnswer('q3', 'b')">Submit</button>
+                <p class="feedback" id="feedback-q3"></p>
+            </div>
+
+            <div class="question" id="q4">
+                <p>4. Article 20 of the Indian Constitution deals with which of the following?</p>
+                <label><input type="radio" name="q4" value="a"> a) Protection of personal liberty</label><br>
+                <label><input type="radio" name="q4" value="b"> b) Protection in respect of conviction for offenses</label><br>
+                <label><input type="radio" name="q4" value="c"> c) Protection against arrest and detention</label><br>
+                <label><input type="radio" name="q4" value="d"> d) Protection of freedom of speech</label><br>
+                <button onclick="checkAnswer('q4', 'b')">Submit</button>
+                <p class="feedback" id="feedback-q4"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <h1>Guess the Word Game</h1>
+        <div class="word-container">
+            <div class="word" id="wordDisplay">_ _ _ _ _ _ _ _</div>
+            <p id="hint" class="hint">Hint: The missing letters will be shown here.</p>
+            <input type="text" id="userGuess" placeholder="Enter your guess">
+            <button onclick="checkGuess()">Submit Guess</button>
+            <div id="result" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        const words = [
+            { word: "FREEDOM", missing: "_ _ E _ O _", hint: "It’s the state of being free, not under control or restrictions.", meaning: "The power or right to act, speak, or think without hindrance or restraint." },
+            { word: "LIBERTY", missing: "_ _ B _ R _ Y", hint: "It’s closely related to freedom, often used in legal contexts.", meaning: "The state of being free within society from oppressive restrictions imposed by authority." },
+            { word: 'EXPRESSION', hint: 'The act of conveying thoughts or feelings.', meaning: 'The right to express one’s ideas and opinions freely through speech, writing, etc.', missing: 'E_p_e_s_o_' },
+            { word: 'ASSEMBLY', hint: 'The right to gather in a group for a common purpose.', meaning: 'Freedom to hold meetings and form associations without interference.', missing: 'A_s_m_l_' },
+            { word: 'PRESS', hint: 'Freedom to publish and disseminate information.', meaning: 'The right of media to operate without government censorship.', missing: 'P_e_s' },
+            { word: 'RELIGION', hint: 'The freedom to practice any belief system.', meaning: 'The right to follow any religion or none at all.', missing: 'R_l_g_o_' },
+            { word: 'SPEECH', hint: 'The ability to speak without censorship or restriction.', meaning: 'The freedom to voice opinions publicly.', missing: 'S_e_c_' },
+            { word: 'PROTEST', hint: 'A demonstration to express opposition.', meaning: 'The right to express disapproval or dissent publicly.', missing: 'P_o_e_t' },
+            { word: 'DISSENT', hint: 'The expression of opinions against authority.', meaning: 'The right to disagree with the majority or the government.', missing: 'D_s_en_' },
+            { word: 'CONSCIENCE', hint: 'Inner moral guidance on right and wrong.', meaning: 'The right to hold one\'s own beliefs and act upon them.', missing: 'C_n_c_e' },
+            { word: 'MOVEMENT', hint: 'The right to travel freely within a country.', meaning: 'Freedom of movement without unjust restrictions.', missing: 'M_v_m_nt' },
+            { word: 'ASSOCIATION', hint: 'Freedom to join or form groups.', meaning: 'The right to form organizations and unions freely.', missing: 'A_o_i_t_o_' },
+            { word: 'PETITION', hint: 'A formal request for change or redress.', meaning: 'The right to present requests or grievances to the government.', missing: 'P_t_t_on' },
+            { word: 'EQUALITY', hint: 'The state of being equal in status, rights, and opportunities.', meaning: 'Freedom from discrimination based on race, gender, religion, etc.', missing: 'E_u_l_t_' },
+            { word: 'PRIVACY', hint: 'The right to be free from unauthorized intrusion.', meaning: 'The right to keep one\'s personal life and information secure.', missing: 'P_i_a_y' },
+            { word: 'THOUGHT', hint: 'The freedom to form one\'s own opinions.', meaning: 'The right to think freely without interference.', missing: 'T_o_g_t' },
+            // Add more words if needed
+        ];
+
+        let currentWord;
+
+        function startGame() {
+            currentWord = words[Math.floor(Math.random() * words.length)];
+            document.getElementById('wordDisplay').textContent = currentWord.missing;
+            document.getElementById('hint').textContent = `Hint: ${currentWord.hint}`;
+            document.getElementById('result').textContent = '';
+        }
+
+        function checkGuess() {
+            const guess = document.getElementById('userGuess').value.toUpperCase();
+            const resultElement = document.getElementById('result');
+
+            if (guess === currentWord.word) {
+                resultElement.textContent = `Correct! Meaning: ${currentWord.meaning}`;
+                resultElement.className = 'result correct';
+                setTimeout(startGame, 2000); // Show next word after 2 seconds
+            } else {
+                resultElement.textContent = `Wrong! The correct word is: ${currentWord.word}. Meaning: ${currentWord.meaning}`;
+                resultElement.className = 'result incorrect';
+            }
+
+            document.getElementById('userGuess').value = ''; // Clear input field
+        }
+
+        function checkAnswer(questionId, correctOption) {
+            const selectedOption = document.querySelector(`input[name=${questionId}]:checked`);
+            const feedbackElement = document.getElementById(`feedback-${questionId}`);
+            const correctLabel = document.querySelector(`input[name=${questionId}][value=${correctOption}]`).parentNode.textContent;
+
+            if (selectedOption) {
+                if (selectedOption.value === correctOption) {
+                    feedbackElement.textContent = 'Correct!';
+                    feedbackElement.className = 'feedback correct';
+                } else {
+                    feedbackElement.textContent = `Incorrect! The correct answer is: ${correctLabel}`;
+                    feedbackElement.className = 'feedback incorrect';
+                }
+            } else {
+                feedbackElement.textContent = 'Please select an option.';
+                feedbackElement.className = 'feedback incorrect';
+            }
+        }
+
+        // Start the game initially
+        startGame();
+    </script>
+</body>
+</html>

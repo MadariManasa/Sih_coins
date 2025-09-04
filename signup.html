@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up and Login - Indian Constitution Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: url('https://i.pinimg.com/736x/07/33/0e/07330ed61ed41929c49d5836cbc303b9.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.9); /* Lightly transparent background */
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #0044cc;
+            text-align: center;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 5px;
+            color: #333;
+        }
+        input {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px;
+            background-color: #0044cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0033aa;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: -10px;
+            margin-bottom: 15px;
+        }
+        .switch-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .switch-link a {
+            color: #0044cc;
+            text-decoration: none;
+        }
+        .switch-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="formContainer">
+        <!-- Sign Up Form -->
+        <div id="signUpFormContainer">
+            <h1>Sign Up</h1>
+            <form id="signUpForm">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required>
+                <div id="nameError" class="error"></div>
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required>
+                <div id="emailError" class="error"></div>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+                <div id="passwordError" class="error"></div>
+
+                <label for="confirmPassword">Confirm Password:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                <div id="confirmPasswordError" class="error"></div>
+
+                <button type="submit">Sign Up</button>
+                <div class="switch-link">
+                    Already have an account? <a href="#" id="showLogin">Log In</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginFormContainer" style="display: none;">
+            <h1>Log In</h1>
+            <form id="loginForm">
+                <label for="loginEmail">Email Address:</label>
+                <input type="email" id="loginEmail" name="loginEmail" required>
+                <div id="loginEmailError" class="error"></div>
+
+                <label for="loginPassword">Password:</label>
+                <input type="password" id="loginPassword" name="loginPassword" required>
+                <div id="loginPasswordError" class="error"></div>
+
+                <button type="submit">Log In</button>
+                <div class="switch-link">
+                    Don't have an account? <a href="#" id="showSignUp">Sign Up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Helper function to show the appropriate form
+        function showForm(formId) {
+            document.getElementById('signUpFormContainer').style.display = 'none';
+            document.getElementById('loginFormContainer').style.display = 'none';
+            document.getElementById(formId).style.display = 'block';
+        }
+
+        // Initial setup
+        showForm('signUpFormContainer');
+
+        // Handle sign up form submission
+        document.getElementById('signUpForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Clear previous errors
+            document.querySelectorAll('#signUpForm .error').forEach(elem => elem.textContent = '');
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            let valid = true;
+
+            // Validate name
+            if (name === '') {
+                document.getElementById('nameError').textContent = 'Full Name is required';
+                valid = false;
+            }
+
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('emailError').textContent = 'Invalid email address';
+                valid = false;
+            }
+
+            // Validate password
+            if (password.length < 6) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 6 characters long';
+                valid = false;
+            }
+
+            // Validate confirm password
+            if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').textContent = 'Passwords do not match';
+                valid = false;
+            }
+
+            // If all validations pass, save user data
+            if (valid) {
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                users.push({ name, email, password });
+                localStorage.setItem('users', JSON.stringify(users));
+                alert('Sign Up Successful!');
+                showForm('loginFormContainer');
+            }
+        });
+
+        // Handle login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Clear previous errors
+            document.querySelectorAll('#loginForm .error').forEach(elem => elem.textContent = '');
+
+            // Get form values
+            const loginEmail = document.getElementById('loginEmail').value.trim();
+            const loginPassword = document.getElementById('loginPassword').value;
+
+            let valid = true;
+
+            // Validate email
+            if (loginEmail === '') {
+                document.getElementById('loginEmailError').textContent = 'Email Address is required';
+                valid = false;
+            }
+
+            // Validate password
+            if (loginPassword === '') {
+                document.getElementById('loginPasswordError').textContent = 'Password is required';
+                valid = false;
+            }
+
+            // If all validations pass, check user data
+            if (valid) {
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const user = users.find(u => u.email === loginEmail && u.password === loginPassword);
+
+                if (user) {
+                    alert('Login Successful!');
+                    // Redirect or show logged-in state
+                } else {
+                    document.getElementById('loginEmailError').textContent = 'Invalid email or password';
+                }
+            }
+        });
+
+        // Switch to login form
+        document.getElementById('showLogin').addEventListener('click', function(event) {
+            event.preventDefault();
+            showForm('loginFormContainer');
+        });
+
+        // Switch to sign up form
+        document.getElementById('showSignUp').addEventListener('click', function(event) {
+            event.preventDefault();
+            showForm('signUpFormContainer');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses</title>
+    <link rel="stylesheet" href="basic.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            
+            <img src="https://i.ibb.co/19Tr9qL/govt-logo.jpg" alt="Government Logo" class="logo">
+            <h1>COURSES</h1>
+            <div class="search-bar">
+                <input type="text" placeholder="Search" id="searchInput">
+                <button class="search-btn">🔍</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="left-panel">
+                <h2>Let's begin with</h2>
+                <ul class="courses-list">
+                    <li><a href="preable.html" class="button">Preamble</a></li>
+                    <li><a href="rights.html" class="button">Fundamental Rights</a></li>
+                    <li><a href="duties.html" class="button">Fundamental Duties</a></li>
+                    <li><a href="ammends.html" class="button">Amendments</a></li>
+                </ul>
+               
+            </div>
+
+            <div class="right-panel">
+                <div class="graph">
+                    <canvas id="myChart"></canvas>
+                </div>
+                <div class="streaks-badges">
+                    <div class="streaks">
+                        <h3>STREAKS</h3>
+                        <i class="fa-solid fa-fire fa-2xl" style="color: #FFD43B;"></i>
+                    </div>
+                    <div class="badges">
+                        <h3>BADGES</h3>
+                        <i class="fa-solid fa-star fa-2xl" style="color: #74C0FC;"></i>
+                    </div>
+                    <div class="progress">
+                        <h3>Progress</h3>
+                        <div class="progress-circle">
+                            <div class="progress-text">50%</div>
+                        </div>
+                    </div>
+                </div>
+               
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="basic.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

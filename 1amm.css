@@ -1,0 +1,89 @@
+/* Styles for the page */
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #6dd5fa, #2980b9);
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    background-color: rgba(255, 255, 255, 0.9); /* Increased opacity for better contrast */
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.title {
+    text-align: center;
+    font-size: 3em;
+    color: #2c3e50; /* Darker text for better visibility */
+    margin-bottom: 20px;
+}
+
+.title span {
+    color: #e67e22; /* A darker orange for better contrast */
+}
+
+.point {
+    margin-bottom: 30px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    background-color: #ecf0f1; /* Light gray background for better contrast */
+    border-radius: 10px;
+    transition: transform 0.3s;
+    border-left: 5px solid #e67e22;
+}
+
+.point:hover {
+    transform: scale(1.05);
+}
+
+.icon {
+    font-size: 2.5em;
+    margin-right: 15px;
+    color: #e67e22; /* Same color as the left border for consistency */
+}
+
+.point h2 {
+    font-size: 1.6em;
+    color: #2c3e50; /* Darker heading for clear visibility */
+}
+
+.point p {
+    font-size: 1.1em;
+    color: #34495e; /* Slightly lighter dark color for paragraph text */
+    line-height: 1.7;
+}
+
+.highlight {
+    color: #c0392b; /* Darker red for contrast */
+    font-weight: bold;
+}
+
+strong {
+    color: #27ae60; /* Kept this dark green as it already provides contrast */
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5em;
+    }
+
+    .point {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .point h2 {
+        font-size: 1.3em;
+    }
+
+    .point p {
+        font-size: 1em;
+    }
+}

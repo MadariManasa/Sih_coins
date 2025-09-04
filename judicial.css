@@ -1,0 +1,62 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fffacd; /* Light yellow background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.container {
+    text-align: center;
+    width: 80%;
+    margin: 0 auto;
+}
+
+.heading {
+    color: orange;
+    font-size: 48px; /* Increased font size for the heading */
+    margin-bottom: 30px;
+}
+
+.shapes-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.shape {
+    width: 300px;
+    height: auto;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    font-size: 20px; /* Increased font size inside the shapes */
+    line-height: 1.8;  /* Increased line height for better readability */
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.shape:hover {
+    transform: scale(1.05); /* Hover effect */
+}
+
+/* Individual shapes with different background colors */
+.shape-1 {
+    background-color: #ffa07a; /* Light Orange */
+}
+
+.shape-2 {
+    background-color: #ffb6c1; /* Light Pink */
+}
+
+.shape-3 {
+    background-color: #87cefa; /* Light Blue *

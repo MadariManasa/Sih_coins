@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constitution of India</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-image: url('https://i.ibb.co/rts4dbK/background.jpg'); /* URL to your background image */
+            background-size: cover; /* Ensure the image covers the entire background */
+            background-position: center; /* Center the image */
+            background-repeat: no-repeat; /* Prevent the image from repeating */
+            background-attachment: fixed; /* Keep the image fixed during scrolling */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: white; /* Fallback background color */
+        }
+
+        /* Option Container Styles */
+        .option-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 50px;
+            width: 100%;
+            max-width: 900px;
+            gap: 40px;
+            z-index: 1; /* Ensure options are above background */
+        }
+
+        .square-option {
+            width: 250px;
+            height: 250px;
+            border-radius: 15px; /* Rounded corners */
+            background: rgba(0, 0, 0, 0.5); /* Transparent black background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            cursor: pointer;
+            border: 5px solid #020f15; /* Medium blue border */
+        }
+
+        .square-option h2 {
+            color: rgba(255, 255, 255, 0.8); /* Transparent white text */
+            font-size: 1.4em;
+            padding: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .square-option:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Add media query for responsiveness */
+        @media (max-width: 768px) {
+            .option-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .square-option {
+                width: 180px;
+                height: 180px;
+            }
+
+            .square-option h2 {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Curved Square Options with Transparent Backgrounds -->
+    <div class="option-container">
+        <div class="square-option" id="basics">
+            <h2>Learn the Basics of Our Constitution</h2>
+        </div>
+        <div class="square-option" id="deep-dive">
+            <h2>Dive Deep into the Constitution of India</h2>
+        </div>
+    </div>
+
+    <!-- JavaScript for Option Click Redirection -->
+    <script>
+        document.getElementById("basics").addEventListener("click", function() {
+            window.location.href = "basic.html"; // Redirect to the basics page
+        });
+
+        document.getElementById("deep-dive").addEventListener("click", function() {
+            window.location.href = "deep.html"; // Redirect to the deep dive page
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coins Learning Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap"> <!-- Added Google Font -->
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #010000;
+            color: #333;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #FF9933, #FFFFFF, #138808); /* Tricolor blend */
+            padding: 1rem;
+            border-bottom: 4px solid #025b3c;
+            position: relative;
+        }
+
+        header h1, header h2 {
+            color: #3F51B5; /* Dark Indigo color */
+            margin: 0;
+            font-family: 'Roboto', sans-serif; /* Beautiful font style for header */
+        }
+
+        header h1 {
+            font-size: 36px; /* Reduced font size for better visibility */
+            letter-spacing: 1px;
+        }
+
+        header h2 {
+            font-size: 20px; /* Reduced font size for better visibility */
+        }
+
+        .navbar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.8rem; /* Reduced font size for "Go to Login" */
+            color: #fafafa;
+            background: #FF8A65;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: #ffd54f;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 2rem;
+            background: #FFFFFF; /* White color for the hero section */
+            color: #101010;
+            border-radius: 0; /* Removed border */
+            margin: 1.5rem 10%; /* Centering the hero section */
+        }
+
+        .hero-description1 p, .hero-description p {
+            font-family: 'Lucida Calligraphy', sans-serif; /* Lucida Calligraphy for the first two lines */
+            font-size: 1.4rem; /* Increased the size */
+            color: #000;
+            margin: 1rem 0;
+            font-weight: bold; /* Highlighted text */
+        }
+
+        .hero-description p {
+            font-family: 'Arial', sans-serif; /* Changed font style for the rest of the text */
+            font-size: 1rem; /* Adjusted size */
+        }
+
+        /* Info Section */
+        .info-section {
+            padding: 3rem;
+            background-color: #E3F2FD; /* Light blue */
+            text-align: center;
+        }
+
+        .info-section h2 {
+            font-size: 2rem;
+            color: #00050b;
+            margin-bottom: 2rem;
+            font-weight: bold;
+        }
+
+        .info-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        /* Info cards */
+        .info-cards .card {
+            background-color: #FF9933; /* Saffron for the first card */
+            color: white;
+            border-radius: 50%; /* Circle shape */
+            padding: 2.5rem; /* Increased size */
+            text-align: center;
+            width: 200px; /* Increased size */
+            height: 200px; /* Increased size */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-size: 1.2rem; /* Increased font size */
+            font-weight: bold;
+        }
+
+        .info-cards .card:nth-child(2) {
+            background-color: white;
+            color: #000;
+            border: 2px solid #FF9933; /* White with saffron border */
+        }
+
+        .info-cards .card:nth-child(3) {
+            background-color: #0b1c57; /* Blue */
+            color: white;
+        }
+
+        .info-cards .card:nth-child(4) {
+            background-color: #138808; /* Green */
+            color: #fff;
+        }
+
+        .info-cards .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Ticker Tape */
+        :root {
+            --height: 30px; /* Increased height for better visibility */
+            --speed: 35s; /* Speed */
+        }
+
+        .ticker-tape {
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+            height: var(--height);
+            padding-left: 100%;
+            background-color: #0D47A1; /* Blue color for Ashoka Chakra */
+        }
+
+        .ticker-tape .ticker {
+            height: var(--height);
+            line-height: var(--height);
+            white-space: nowrap;
+            padding-right: 100%;
+            animation: ticker var(--speed) linear infinite;
+        }
+
+        .ticker-tape .ticker__item {
+            display: inline-block;
+            padding: 0 2rem;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 0.5rem;
+            color: #FFFFFF; /* White text for contrast */
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: #020f1a;
+            color: #f1f1f1;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .info-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="navbar">
+            <h1>COINS</h1>
+            <h2>Constitution of India at NanoSpeed</h2>
+            <ul class="nav-links">
+                <li><a href="login.html" class="button">Go to Login</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-description1">
+            <p>Every coin adds to the country's economy, similarly every citizen adds to the country's growth.</p>
+        </div>
+        <div class="hero-description">
+            <p>Explore how our country runs, dive into case studies relating to the violation of law, and make your learning journey exciting with quizzes and mini-games!</p>
+        </div>
+    </section>
+
+    <!-- Ticker Tape Section -->
+    <div class="ticker-tape">
+        <div class="ticker">
+            <div class="ticker__item">WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a 
+                SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens:   JUSTICE, social, economic and political; 
+                LIBERTY of thought, expression, belief, faith and worship; 
+                EQUALITY of status and of opportunity; 
+                and to promote among them all 
+                FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation.
+                IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION. .</div>
+            <div class="ticker__item"></div>
+        </div>
+    </div>
+
+    <!-- Information Section -->
+    <section class="info-section">
+        <h2>How We Make Learning Easy for You</h2>
+        <div class="info-cards">
+            <div class="card">
+                <h3>Know the Fundamentals of Our Constitution</h3>
+            </div>
+            <div class="card">
+                <h3>Earn a Badge After Every Level</h3>
+            </div>
+            <div class="card">
+                <h3>Keep Your Streak, Come Back Every Day!</h3>
+            </div>
+            <div class="card">
+                <h3>Quizzes, Case Studies, and Mentor Chat</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>© 2024 Coins Learning Platform. All Rights Reserved.</p>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
